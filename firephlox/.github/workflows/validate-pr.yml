@@ -88,7 +88,7 @@ jobs:
               owner, repo, run_id: parseInt(process.env.GITHUB_RUN_ID),
             });
             // Collect all suite IDs for every run of this workflow on this SHA
-            // so concurrent runs (opened + labeled firing together) don't deadlock
+            // so concurrent runs (opened + labelled firing together) don't deadlock
             const { data: sameWfRuns } = await github.rest.actions.listWorkflowRuns({
               owner, repo, workflow_id: runData.workflow_id, head_sha: sha, per_page: 50,
             });
